@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartik Acharya</title>
+<meta name="description" content="Kartik Acharya's published work on chip design and power, with the videos and articles that go with each topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<style>
+:root{
+  /* light mode colors */
+  color-scheme:light;
+  --bg:#FFFFFF; --panel:#F3F6F9; --line:#DCE2E9; --edge:#9AA8B8;
+  --text:#1B2530; --dim:#55626F; --accent:#1F4E8C; --on-accent:#FFFFFF; --hover:#C9DAEF; --shade:#DFE6EE;
+ 
+  --serif:'IBM Plex Serif',Georgia,serif;--sans:'IBM Plex Sans',system-ui,sans-serif}
+:root[data-theme=dark]{
+  /* dark mode colors */
+  color-scheme:dark;
+  --bg:#0E1512; --panel:#18231E; --line:#2C3E36; --edge:#4A6457;
+  --text:#EDEAE2; --dim:#A9B5AD; --accent:#E0A876; --on-accent:#17110B; --hover:#7A5636; --shade:#111A16;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:28px 0 44px}
+h1{font:600 clamp(2.6rem,5.6vw,4rem)/1.04 var(--serif);letter-spacing:-.015em;margin-bottom:20px}
+.role{font-size:19px;line-height:1.45;max-width:30em}
+.about{color:var(--dim);margin-top:12px;max-width:32em}
+.contact{display:flex;gap:22px;margin-top:24px}
+.contact a{text-decoration-color:var(--accent);text-underline-offset:5px}
+.contact a:hover{color:var(--accent)}
+.topbar{display:flex;justify-content:flex-end;padding-top:20px}
+.topbar button{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--sans);color:var(--dim);background:none;border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer}
+.topbar button:hover{color:var(--text);border-color:var(--edge)}
+/* chip stack: every layer links to its topic */
+.stack{width:100%;height:auto;display:block}
+.stack a{text-decoration:none;outline:none}
+.stack .top{fill:var(--panel);stroke:var(--edge)}
+.stack .side{fill:var(--shade);stroke:var(--edge)}
+.stack .via{stroke:var(--accent);stroke-width:2.5}
+.stack .lead{stroke:var(--edge)}
+.stack text{fill:var(--text);font:500 15px var(--sans)}
+.stack .top,.stack text{transition:fill .15s}
+.stack a:hover .top,.stack a:focus-visible .top{fill:var(--hover)}
+.stack a:hover text,.stack a:focus-visible text{fill:var(--accent)}
+/* processor photos */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:8px 0 48px}
+.chips:empty{display:none}
+.chips img{display:block;width:100%;height:auto;aspect-ratio:960/491;object-fit:cover;background:var(--panel);border:1px solid var(--line)}
+.chips figcaption{margin-top:12px;font-size:15px}
+.chips strong{font-weight:600}
+.chips p{color:var(--dim)}
+.chips .credit{font-size:13.5px;margin-top:4px}
+.chips a{text-decoration-color:var(--edge);text-underline-offset:3px}
+.chips a:hover{color:var(--accent)}
+/* filter */
+.filter{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+.filter .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
+.filter button{font:500 15px var(--sans);color:var(--dim);background:none;border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer}
+.filter button:hover{color:var(--text);border-color:var(--edge)}
+.filter button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* topics */
+.topic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px}
+.topic.single{grid-template-columns:minmax(0,1fr);max-width:760px}
+h2{font:600 1.9rem/1.2 var(--serif);letter-spacing:-.01em}
+.blurb{color:var(--dim);margin-top:10px;max-width:34em}
+.papers{list-style:none;margin-top:28px;display:grid;gap:14px}
+.paper{background:var(--panel);border-left:3px solid var(--accent);padding:20px 22px}
+.paper .venue{color:var(--accent);font-weight:500;font-size:15px}
+.paper h3{font:500 1.16rem/1.38 var(--serif);margin:6px 0 8px}
+.paper .authors{color:var(--dim);font-size:14.5px}
+.paper .go{display:inline-block;margin-top:12px;font-weight:500;font-size:15px;text-decoration-color:var(--accent);text-underline-offset:5px}
+.paper .go:hover{color:var(--accent)}
+.side h3.group{font:500 15px var(--sans);color:var(--dim);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.side h3.group:not(:first-child){margin-top:32px}
+.items{list-style:none}
+.items li{border-bottom:1px solid var(--line)}
+.items a{display:block;padding:15px 0;text-decoration:none}
+.items .t{font-weight:600;line-height:1.4}
+.items a:hover .t{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.items .d{color:var(--dim);font-size:15px;margin-top:2px}
+.items .s{color:var(--dim);font-size:14px;margin-top:4px}
+.more{margin-top:14px;font:500 15px var(--sans);color:var(--text);background:none;border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer}
+.more:hover{border-color:var(--edge)}
+.items a.video{display:grid;grid-template-columns:168px 1fr;gap:18px;align-items:center}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb svg{position:absolute;inset:0;margin:auto;width:38px;height:38px}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:32px 0 56px;color:var(--dim);font-size:15px}
+@media(max-width:820px){
+  header{grid-template-columns:1fr;gap:28px;padding:24px 0 32px}
+  .topic{grid-template-columns:minmax(0,1fr);gap:36px;padding:48px 0}
+}
+@media(max-width:560px){
+  .chips{grid-template-columns:1fr}
+  .wrap{padding-inline:20px}
+  .stack text{font-size:20px}
+  .filter .wrap{flex-wrap:nowrap;overflow-x:auto}
+  .filter button{white-space:nowrap}
+  .items a.video{grid-template-columns:118px 1fr;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><button type="button" id="theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor"/></svg><span>Dark mode</span></button></div>
+  <header>
+    <div>
+      <h1>Kartik Acharya</h1>
+      <p class="role">Senior EDA engineering leader working on power integrity across IBM Z and Power Systems, and agentic AI in chip design.</p>
+      <p class="about">Here is my published work by topic, with the videos, articles and tools I've saved on each one.</p>
+      <nav class="contact" aria-label="Contact">
+        <a href="https://www.linkedin.com/in/kartikacharya/">LinkedIn</a>
+        <a href="https://github.com/knachary">GitHub</a>
+        <a href="mailto:kartik.acharya@gmail.com">Email</a>
+      </nav>
+    </div>
+    <nav id="stack" aria-label="Topics"></nav>
+  </header>
+  <section class="chips" id="photos" aria-label="IBM processors and systems"></section>
+</div>
+<div class="filter"><div class="wrap" id="filter" role="group" aria-label="Show"></div></div>
+<main class="wrap" id="topics"></main>
+<footer class="wrap"><span>I created this webpage with the help of <a href="https://claude.ai">Claude</a>, an AI assistant made by Anthropic.</span><a href="mailto:kartik.acharya@gmail.com">kartik.acharya@gmail.com</a></footer>
+
+<script>
+// ================================================================
+// EDIT HERE. Each topic holds your papers and the related links.
+//   papers: { title, authors, venue, url, link }
+//   links:  { kind, title, url, desc, source }
+//   kind is "video", "article" or "tool" (tools, books and courses)
+// YouTube thumbnails appear automatically for "video" links.
+// ================================================================
+const TOPICS = [
+  { id:"power", name:"Power and thermal",
+    blurb:"Delivering power to the chip, getting heat out, and modeling both early.",
+    papers:[
+      { title:"Fast and Accurate Machine Learning Prediction of Back-End-of-Line Thermal Resistances in Backside Power Delivery and Chiplet Architectures",
+        authors:"Prabudhya Roy Chowdhury, Aakrati Jain, Dureseti Chidambarrao, Kartik Acharya, Atsushi Ogino",
+        venue:"IEEE ECTC, 2025", link:"View at IBM Research",
+        url:"https://research.ibm.com/publications/fast-and-accurate-machine-learning-prediction-of-back-end-of-line-thermal-resistances-in-backside-power-delivery-and-chiplet-architectures" } ],
+    links:[
+      { kind:"video", title:"Cadence IC615 Virtuoso Tutorial 11: How to plot SNM for SRAMS and Power Consumption with temperature", url:"https://www.youtube.com/watch?v=kTbJVQ-DEZk", desc:"", source:"YouTube, 7 min" },
+      { kind:"article", title:"McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures", url:"https://ieeexplore.ieee.org/document/5375438", desc:"Early-stage modeling of power, area and timing together.", source:"IEEE/ACM MICRO, 2009" },
+      { kind:"article", title:"Optimizing Spectre APS Performance", url:"https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-optimizing-spectre-aps-performance", desc:"Options for accuracy and speed in analog and mixed-signal simulation.", source:"Cadence" },
+      { kind:"article", title:"Spectre APS Save Overview, Part 1", url:"https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-aps-save-overview---part-1", desc:"Choosing which signals to save from a run.", source:"Cadence" } ] },
+
+  { id:"3dic", name:"3D ICs and layout",
+    blurb:"Stacking transistors at 7nm, and the design flows that get a chip to layout.",
+    papers:[
+      { title:"Impact and Design Guideline of Monolithic 3-D IC at the 7-nm Technology Node", authors:"Kyungwook Chang, Kartik Acharya, et al.", venue:"IEEE TVLSI, 2017", link:"Find on Google Scholar",
+        url:"https://scholar.google.com/scholar?q=%22Impact+and+Design+Guideline+of+Monolithic+3-D+IC+at+the+7-nm+Technology+Node%22" },
+      { title:"Monolithic 3D IC Design: Power, Performance, and Area Impact at 7nm", authors:"Kartik Acharya, et al.", venue:"IEEE ISQED, 2016", link:"Read the PDF", url:"https://gtcad.gatech.edu/www/papers/07479174.pdf" },
+      { title:"Power Benefit Study of Monolithic 3D IC at the 7nm Technology Node", authors:"Kyungwook Chang, Kartik Acharya, et al.", venue:"IEEE ISLPED, 2015", link:"Read the PDF", url:"https://gtcad.gatech.edu/www/papers/07273514.pdf" } ],
+    links:[
+      { kind:"video", title:"Engineering the Gate-All-Around Transistor", url:"https://www.youtube.com/watch?v=xaKyDrWfHes", desc:"", source:"Applied Materials, 7 min" },
+      { kind:"article", title:"A Review Paper on CMOS, SOI and FinFET Technology", url:"https://www.design-reuse.com/articles/41330/cmos-soi-finfet-technology-review-paper.html", desc:"Transistor scaling from bulk CMOS to FinFET.", source:"Design & Reuse, 2017" },
+      { kind:"article", title:"Delay Characterization for Sequential Cell", url:"https://www.design-reuse.com/articles/37652/delay-characterization-for-sequential-cell.html", desc:"Timing characterization of sequential standard cells.", source:"Design & Reuse" },
+      { kind:"tool", title:"OpenROAD", url:"https://theopenroadproject.org/", desc:"Open-source tools for autonomous RTL-to-GDSII layout.", source:"UC San Diego and partners" },
+      { kind:"tool", title:"OpenROAD tutorial at DAC 2020", url:"https://github.com/The-OpenROAD-Project/DAC-2020-Tutorial", desc:"Tutorial material for the OpenROAD flow.", source:"GitHub" } ] },
+
+  { id:"agents", name:"Agentic AI",
+    blurb:"AI systems that use tools and carry out multi-step work.",
+    papers:[],
+    links:[
+      { kind:"video", title:"Andrew Ng Explores The Rise Of AI Agents And Agentic Reasoning", url:"https://www.youtube.com/watch?v=KrRD7r7y7NY", desc:"", source:"Snowflake, 27 min" },
+      { kind:"video", title:"How I Made AI Assistants Do My Work For Me: CrewAI", url:"https://www.youtube.com/watch?v=kJvXT25LkwA", desc:"", source:"Maya Akim, 19 min" },
+      { kind:"video", title:"What are Generative AI models?", url:"https://www.youtube.com/watch?v=hfIUstzHs9A", desc:"", source:"IBM Technology, 9 min" },
+      { kind:"video", title:"Essential Skills for Becoming an AI Engineer: RAG, AI Agents, & More", url:"https://www.youtube.com/watch?v=XN3xNJvWXsc", desc:"", source:"IBM Technology, 11 min" },
+      { kind:"video", title:"4 AI Agents To Automate 99% Of Your Life", url:"https://www.youtube.com/watch?v=TL8V41Ea6oM", desc:"", source:"Sandeep Swadia, 21 min" } ] },
+
+  { id:"ml", name:"Machine learning",
+    blurb:"How models work, and what they cost in energy to run.",
+    papers:[
+      { title:"On the Energy Efficiency of Machine Learning Frameworks", authors:"Nagu Dhanwada, Kartik Acharya, et al.", venue:"ACM/IEEE DAC, 2021", link:"View at IBM Research", url:"https://research.ibm.com/publications/on-the-energy-efficiency-of-machine-learning-frameworks" } ],
+    links:[
+      { kind:"video", title:"Understanding Graph Neural Networks, Part 1: Introduction", url:"https://www.youtube.com/watch?v=fOctJB4kVlM", desc:"", source:"DeepFindr, 8 min" },
+      { kind:"video", title:"Converting a Tabular Dataset to a Temporal Graph Dataset for GNNs", url:"https://www.youtube.com/watch?v=XPTwvvlHaUA", desc:"", source:"DeepFindr, 18 min" },
+      { kind:"video", title:"TensorFlow and Deep Learning without a PhD, Part 1", url:"https://www.youtube.com/watch?v=u4alGiomYP4", desc:"", source:"Google Cloud Tech, 56 min" },
+      { kind:"video", title:"TensorFlow and Deep Learning without a PhD, Part 2", url:"https://www.youtube.com/watch?v=fTUwdXUFfI8", desc:"", source:"Google Cloud Tech, 56 min" },
+      { kind:"video", title:"Davos 2017: Artificial Intelligence", url:"https://www.youtube.com/watch?v=rw4aWeL3v5g", desc:"", source:"World Economic Forum, 56 min" },
+      { kind:"article", title:"Understanding LSTM Networks", url:"https://colah.github.io/posts/2015-08-Understanding-LSTMs/", desc:"An illustrated walk through the LSTM cell.", source:"Christopher Olah, 2015" },
+      { kind:"article", title:"A Visual Introduction to Machine Learning", url:"http://www.r2d3.us/visual-intro-to-machine-learning-part-1/", desc:"Decision trees explained with scroll-driven graphics.", source:"R2D3" },
+      { kind:"article", title:"Visualizing DBSCAN Clustering", url:"https://www.naftaliharris.com/blog/visualizing-dbscan-clustering/", desc:"Watch a density-based algorithm grow its clusters.", source:"Naftali Harris" },
+      { kind:"tool", title:"The Elements of Statistical Learning", url:"https://web.stanford.edu/~hastie/ElemStatLearn/", desc:"The standard text on data mining, inference and prediction.", source:"Hastie, Tibshirani and Friedman" },
+      { kind:"tool", title:"Machine Learning Crash Course", url:"https://developers.google.com/machine-learning/crash-course/ml-intro", desc:"A self-study introduction.", source:"Google" },
+      { kind:"tool", title:"A Neural Network Playground", url:"https://playground.tensorflow.org/", desc:"Train a small network in the browser.", source:"TensorFlow" },
+      { kind:"tool", title:"Deep Graph Library", url:"https://www.dgl.ai/", desc:"Graph neural networks in Python.", source:"dgl.ai" },
+      { kind:"tool", title:"Netron", url:"https://lutzroeder.github.io/netron/", desc:"A viewer for neural network model files.", source:"Lutz Roeder" } ] },
+
+  { id:"computing", name:"Computing and data",
+    blurb:"Parallel programming, data work and the math underneath.",
+    papers:[],
+    links:[
+      { kind:"video", title:"A Beginner’s Guide to Quantum Computing", url:"https://www.youtube.com/watch?v=S52rxZG-zi0", desc:"", source:"IBM Research, 19 min" },
+      { kind:"video", title:"Bayes theorem, the geometry of changing beliefs", url:"https://www.youtube.com/watch?v=HZGCoVF3YvM", desc:"", source:"3Blue1Brown, 15 min" },
+      { kind:"video", title:"Taylor series, Chapter 11 of Essence of calculus", url:"https://www.youtube.com/watch?v=3d6DsjIBzJ4", desc:"", source:"3Blue1Brown, 22 min" },
+      { kind:"video", title:"Git Will Finally Make Sense After This", url:"https://www.youtube.com/watch?v=Ala6PHlYjmw", desc:"", source:"LearnThatStack, 13 min" },
+      { kind:"video", title:"Git Tutorial for Beginners: Command-Line Fundamentals", url:"https://www.youtube.com/watch?v=HVsySz-h9r4", desc:"", source:"Corey Schafer, 31 min" },
+      { kind:"video", title:"Python OOP Tutorial 1: Classes and Instances", url:"https://www.youtube.com/watch?v=ZDa-Z5JzLYM", desc:"", source:"Corey Schafer, 15 min" },
+      { kind:"video", title:"Using Cython to accelerate Numpy", url:"https://www.youtube.com/watch?v=Vvd_CaHFXgg", desc:"", source:"TECHtalk, 9 min" },
+      { kind:"video", title:"Making an interactive bubble chart with D3 v4", url:"https://www.youtube.com/watch?v=lPr60pexvEM", desc:"", source:"Jonathan Soma, 21 min" },
+      { kind:"video", title:"Creating a 2D Array / Matrix Class in C++, Part 1", url:"https://www.youtube.com/watch?v=ZARVM92Xstg", desc:"", source:"Michael Roe, 23 min" },
+      { kind:"video", title:"Creating a 2D Array / Matrix Class in C++, Part 2", url:"https://www.youtube.com/watch?v=xLC29eXuVPI", desc:"", source:"Michael Roe, 23 min" },
+      { kind:"article", title:"Thinking with Joins", url:"https://bost.ocks.org/mike/join/", desc:"The idea at the heart of D3: binding data to elements.", source:"Mike Bostock" },
+      { kind:"tool", title:"MPI Tutorial", url:"https://mpitutorial.com/tutorials/", desc:"Message passing for parallel programs.", source:"mpitutorial.com" },
+      { kind:"tool", title:"CUDA C++ Programming Guide", url:"https://docs.nvidia.com/cuda/cuda-c-programming-guide/", desc:"The reference for GPU programming with CUDA.", source:"NVIDIA" },
+      { kind:"tool", title:"C++ Reference", url:"https://en.cppreference.com/w/", desc:"The language and its standard library.", source:"cppreference.com" },
+      { kind:"tool", title:"Python Data Science Handbook", url:"https://jakevdp.github.io/PythonDataScienceHandbook/", desc:"NumPy, Pandas, Matplotlib and scikit-learn.", source:"Jake VanderPlas" },
+      { kind:"tool", title:"Choosing the Right Estimator", url:"https://scikit-learn.org/stable/machine_learning_map.html", desc:"A flowchart for picking a model.", source:"scikit-learn" },
+      { kind:"tool", title:"ColorBrewer", url:"https://colorbrewer2.org/", desc:"Color schemes for maps and charts.", source:"colorbrewer2.org" },
+      { kind:"tool", title:"Gilbert Strang's courses", url:"https://ocw.mit.edu/search/?q=Prof.+Gilbert+Strang", desc:"Linear algebra and applied math, free online.", source:"MIT OpenCourseWare" } ] },
+
+  { id:"leadership", name:"Leadership and career",
+    blurb:"Running projects, working with people and building a career.",
+    papers:[],
+    links:[
+      { kind:"video", title:"How to Have a Bad Career", url:"https://www.youtube.com/watch?v=Rn1w4MRHIhc", desc:"", source:"David Patterson, Talks at Google, 59 min" },
+      { kind:"video", title:"How to Influence Anyone at Work, Lesson 2: Influence in Action", url:"https://www.youtube.com/watch?v=YShcSWqY_Xs", desc:"", source:"Yasar Ahmad, 10 min" },
+      { kind:"video", title:"Agile Project Management with Kanban", url:"https://www.youtube.com/watch?v=CKWvmiY7f_g", desc:"", source:"Eric Brechner, Microsoft Press, 1 hr 7 min" },
+      { kind:"video", title:"Introduction to JIRA & Agile Project Management", url:"https://www.youtube.com/watch?v=NrHpXvDXVrw", desc:"", source:"Dan Chuparkoff, 42 min" } ] }
+];
+// ================================================================
+// PHOTOS. One from each group shows at random, and both change on
+// every reload. "file" is the photo's name on Wikimedia Commons.
+// To use your own photo, put it in docs/images and write
+// src:"images/photo.jpg" in place of file.
+// Links in "text" are written as [words](address).
+// ================================================================
+const PHOTOS = [
+  [ // IBM Z
+    { file:"IBM_Telum.png", name:"IBM Telum", alt:"Two sides of an IBM Telum module: the contact grid, and the two processor chips",
+      text:"The IBM Z processor [introduced at Hot Chips 2021](https://www.ibm.com/new/announcements/ibm-telum-processor-the-next-gen-microprocessor-for-ibm-z-and-ibm-linuxone). Its successor, [Telum II](https://newsroom.ibm.com/ai-on-z), followed at Hot Chips 2024.",
+      by:"IBM Research", license:"CC BY 3.0", licenseUrl:"https://creativecommons.org/licenses/by/3.0/" },
+    { file:"Glowing_IBM_z13_and_clock_-_cropped.JPG", name:"Inside an IBM z13", alt:"Two open IBM z13 mainframe frames lit from inside, beside a grandfather clock",
+      text:"An IBM Z mainframe with its covers off.",
+      by:"Agiorgio", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/" },
+    { file:"IBM_z13_and_LinuxONE_Rockhopper.jpg", name:"IBM z13 and LinuxONE Rockhopper", alt:"An IBM z13 mainframe on the left and a LinuxONE Rockhopper on the right",
+      text:"The z13 is on the left and the Rockhopper is on the right.",
+      by:"Agiorgio", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/" }
+  ],
+  [ // IBM Power
+    { file:"POWER9_(38486053844).jpg", name:"IBM POWER9", alt:"A hand holding an IBM POWER9 chip above an open server",
+      text:"An earlier generation of the IBM Power line. [Power11](https://www.prnewswire.com/news-releases/ibm-power11-raises-the-bar-for-enterprise-it-302499311.html) was announced in 2025.",
+      by:"Jack Plunkett, IBM", license:"public domain", licenseUrl:"" },
+    { file:"Blue_Waters_POWER7_CPU_(5185722428).jpg", name:"IBM POWER7", alt:"A POWER7 module with four processor chips on a metal surface",
+      text:"A four-chip POWER7 module, shown for the Blue Waters supercomputer project.",
+      by:"Patrick Finnegan", license:"CC BY 2.0", licenseUrl:"https://creativecommons.org/licenses/by/2.0/" },
+    { file:"Summit_Supercomputer_2018.jpg", name:"Summit supercomputer", alt:"Rows of black and blue Summit supercomputer cabinets",
+      text:"Built with IBM POWER9 processors and unveiled at Oak Ridge National Laboratory in 2018.",
+      by:"OLCF at ORNL", license:"CC BY 2.0", licenseUrl:"https://creativecommons.org/licenses/by/2.0/" }
+  ]
+];
+// ================== nothing below needs editing ==================
+const FILTERS = [["all","Everything"],["paper","My papers"],["video","Videos"],["article","Articles"],["tool","Tools and courses"]];
+const GROUPS = [["video","Videos"],["article","Articles"],["tool","Tools, books and courses"]];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const count = k => TOPICS.reduce((n,t) => n + (k==="all" ? t.papers.length+t.links.length : k==="paper" ? t.papers.length : t.links.filter(l=>l.kind===k).length), 0);
+
+function row(l){
+  const body = `<div><div class="t">${esc(l.title)}</div>${l.desc?`<div class="d">${esc(l.desc)}</div>`:""}<div class="s">${esc(l.source)}</div></div>`;
+  if (l.kind !== "video") return `<li><a href="${esc(l.url)}">${body}</a></li>`;
+  const id = (l.url.match(/(?:v=|youtu\.be\/)([\w-]{11})/)||[])[1];
+  return `<li><a class="video" href="${esc(l.url)}"><div class="thumb">${id?`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" style="fill:var(--bg);fill-opacity:.9"/><path d="M15 12l12 7-12 7z" style="fill:var(--accent)"/></svg></div>${body}</a></li>`;
+}
+function draw(show){
+  document.getElementById("topics").innerHTML = TOPICS.map(t => {
+    const papers = show==="all"||show==="paper" ? t.papers : [];
+    const groups = GROUPS.filter(([k]) => show==="all"||show===k).map(([k,n]) => [n,t.links.filter(l=>l.kind===k)]).filter(g=>g[1].length);
+    if (!papers.length && !groups.length) return "";
+    return `<section class="topic ${groups.length?"":"single"}" id="${t.id}"><div><h2>${esc(t.name)}</h2><p class="blurb">${esc(t.blurb)}</p>
+      ${papers.length?`<ul class="papers">${papers.map(p=>`<li class="paper"><div class="venue">${esc(p.venue)}</div><h3>${esc(p.title)}</h3><p class="authors">${esc(p.authors)}</p><a class="go" href="${esc(p.url)}" aria-label="${esc(p.link+": "+p.title)}">${esc(p.link)}</a></li>`).join("")}</ul>`:""}</div>
+      ${groups.length?`<div class="side">${groups.map(([n,ls])=>`<h3 class="group">${n}</h3><ul class="items">${ls.map((l,i)=>show==="all"&&ls.length>6&&i>3?row(l).replace("<li>","<li hidden>"):row(l)).join("")}</ul>${show==="all"&&ls.length>6?`<button type="button" class="more">Show all ${ls.length}</button>`:""}`).join("")}</div>`:""}</section>`;
+  }).join("");
+  document.querySelectorAll("#filter button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k===show));
+}
+document.getElementById("filter").innerHTML = FILTERS.filter(([k])=>count(k)).map(([k,n])=>`<button type="button" data-k="${k}">${n} (${count(k)})</button>`).join("");
+document.getElementById("topics").addEventListener("click", e => {
+  const b=e.target.closest(".more"); if(!b) return;
+  const hidden=[...b.previousElementSibling.querySelectorAll("li[hidden]")];
+  hidden.forEach(li=>li.hidden=false); b.remove(); hidden[0].querySelector("a").focus({preventScroll:true});
+});
+document.getElementById("filter").onclick = e => { const b=e.target.closest("button"); if(b) draw(b.dataset.k); };
+
+// the chip stack, one layer per topic, drawn bottom to top
+(() => {
+  const gap=64, H=TOPICS.length*gap+70;
+  const layers = TOPICS.map((t,i) => {
+    const y=i*gap+8;
+    return `<a href="#${t.id}" data-topic><path class="side" d="M10 ${y+42}v9l140 42 140-42v-9l-140 42z"/><path class="top" d="M150 ${y}l140 42-140 42-140-42z"/>
+      <path class="lead" d="M290 ${y+42}h34"/><text x="334" y="${y+47}">${esc(t.name)}</text></a>`;
+  });
+  const vias = TOPICS.slice(1).map((t,i) => { const y=i*gap+8; return [80,115,185,220].map(x => { const b=y+51+42*(1-Math.abs(x-150)/140); return `<path class="via" d="M${x} ${b}v18"/>`; }).join(""); });
+  let s=""; for(let i=TOPICS.length-1;i>=0;i--) s += layers[i] + (i?vias[i-1]:"");
+  const nav=document.getElementById("stack");
+  nav.innerHTML=`<svg class="stack" viewBox="0 0 540 ${H}">${s}</svg>`;
+  nav.onclick=e=>{ if(e.target.closest("[data-topic]")) draw("all"); };
+})();
+draw("all");
+
+// photos: pick one per group, never the one shown last time;
+// if a photo can't load, try the others in its group
+(() => {
+  const box=document.getElementById("photos");
+  let last=[]; try{ last=JSON.parse(localStorage.getItem("photos"))||[] }catch(e){}
+  const shown=[];
+  const save=()=>{ try{ localStorage.setItem("photos",JSON.stringify(shown)) }catch(e){} };
+  const links=t=>esc(t).replace(/\[([^\]]+)\]\((\S+?)\)/g,'<a href="$2">$1</a>');
+  PHOTOS.forEach((group,g) => {
+    const order=group.map((_,i)=>i).sort(()=>Math.random()-.5);
+    const old=order.indexOf(last[g]); if(old>-1) order.push(order.splice(old,1)[0]);
+    const fig=document.createElement("figure"); box.append(fig);
+    const show=()=>{
+      if(!order.length){ fig.remove(); return; }
+      const i=order.shift(), p=group[i]; shown[g]=i; save();
+      const src=p.src||`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p.file)}?width=960`;
+      const via=p.file?`, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}">via Wikimedia Commons</a>`:"";
+      const lic=p.license?`, ${p.licenseUrl?`<a href="${esc(p.licenseUrl)}">${esc(p.license)}</a>`:esc(p.license)}`:"";
+      fig.innerHTML=`<img alt="${esc(p.alt)}"><figcaption><strong>${esc(p.name)}</strong><p>${links(p.text)}</p>${p.by?`<p class="credit">Photo: ${esc(p.by)}${via}${lic}. Shown cropped.</p>`:""}</figcaption>`;
+      const img=fig.firstElementChild; img.onerror=show; img.src=src;
+    };
+    show();
+  });
+})();
+
+// light and dark mode; the choice is remembered on this device
+(() => {
+  const root=document.documentElement, btn=document.getElementById("theme");
+  const label=()=>btn.lastElementChild.textContent = root.dataset.theme==="dark" ? "Light mode" : "Dark mode";
+  btn.onclick=()=>{
+    const next = root.dataset.theme==="dark" ? "light" : "dark";
+    root.dataset.theme=next; label();
+    try{ localStorage.setItem("theme",next) }catch(e){}
+  };
+  label();
+})();
+</script>
+</body>
+</html>
