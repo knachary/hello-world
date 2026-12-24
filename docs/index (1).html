@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartik Acharya — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E1512;
+    --bg-panel: #131C18;
+    --line: #24332C;
+    --line-bright: #3A5245;
+    --copper: #C48A5A;
+    --copper-bright: #E0A876;
+    --text: #EDEAE2;
+    --text-dim: #9BA89F;
+    --text-faint: #5E6B63;
+    --green-glow: #7FA98E;
+    --max-w: 880px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Circuit trace background texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.10;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Trace divider (signature element) ---------- */
+  .trace {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 64px 0 40px;
+    color: var(--text-faint);
+  }
+  .trace::before, .trace::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line-bright), transparent);
+  }
+  .trace .node {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--copper);
+    box-shadow: 0 0 8px rgba(196,138,90,0.6);
+    flex-shrink: 0;
+  }
+  .trace .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    padding: 88px 0 20px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--copper-bright);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 18px; height: 1px;
+    background: var(--copper-bright);
+    display: inline-block;
+  }
+  h1.name {
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+  }
+  .role-line {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin-bottom: 8px;
+  }
+  .role-line strong { color: var(--text); font-weight: 500; }
+
+  .hero-meta {
+    display: flex;
+    gap: 22px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-meta a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-bright);
+    padding-bottom: 2px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .hero-meta a:hover { color: var(--copper-bright); border-color: var(--copper-bright); }
+
+  .hero-note {
+    margin-top: 34px;
+    padding: 18px 20px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--copper);
+    font-size: 14.5px;
+    color: var(--text-dim);
+    max-width: 620px;
+  }
+  .hero-note code {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--copper-bright);
+    font-size: 13px;
+  }
+
+  /* ---------- Section headers ---------- */
+  .section {
+    margin-bottom: 8px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .section-head h2 {
+    font-family: 'IBM Plex Serif', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .section-head .count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--text-faint);
+    margin-bottom: 26px;
+    max-width: 560px;
+  }
+
+  /* ---------- Cards ---------- */
+  .grid {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+    position: relative;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover {
+    border-color: var(--line-bright);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .card-kind {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--copper);
+    background: rgba(196,138,90,0.08);
+    border: 1px solid rgba(196,138,90,0.25);
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .card h3 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .card h3 a {
+    color: inherit;
+    text-decoration: none;
+    background-image: linear-gradient(var(--copper-bright), var(--copper-bright));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.2s;
+  }
+  .card h3 a:hover { background-size: 100% 1px; }
+  .card p.desc {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+  .card .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 10px;
+  }
+  .card.placeholder {
+    border-style: dashed;
+    color: var(--text-faint);
+  }
+  .card.placeholder h3 { color: var(--text-faint); font-weight: 400; font-style: italic; }
+
+  /* ---------- Own publications strip ---------- */
+  .pub-list { list-style: none; }
+  .pub-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .pub-list li:last-child { border-bottom: none; }
+  .pub-list .venue {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--copper-bright);
+    letter-spacing: 0.04em;
+  }
+
+  footer {
+    margin: 90px 0 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-faint);
+  }
+  footer a { color: var(--text-faint); }
+
+  @media (min-width: 640px) {
+    .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Field Notes</div>
+    <h1 class="name">Kartik Acharya</h1>
+    <p class="role-line"><strong>Senior EDA Engineering Leader</strong> — Power Integrity across IBM Z &amp; Power Systems, and agentic AI in chip design.</p>
+    <p class="role-line">A running, curated collection of what I'm reading and thinking about — power integrity, agentic AI, machine learning, and the computing behind them.</p>
+
+    <div class="hero-meta">
+      <a href="https://www.linkedin.com/in/kartikacharya/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/knachary" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:kartik.acharya@gmail.com">Email</a>
+    </div>
+  </header>
+
+  <div class="trace"><span class="node"></span><span class="label">Power Integrity &amp; EDA</span></div>
+  <section class="section">
+    <div class="section-desc">Deep dives on chip-level power delivery, signal/noise analysis, advanced-node process technology, and EDA tooling.</div>
+    <div class="grid cols-2" id="grid-pi"></div>
+  </section>
+
+  <div class="trace"><span class="node"></span><span class="label">Agentic AI &amp; LLM Engineering</span></div>
+  <section class="section">
+    <div class="section-desc">How autonomous, tool-using AI systems are reshaping engineering workflows — architecture, protocols, and lessons from the field.</div>
+    <div class="grid cols-2" id="grid-ai"></div>
+  </section>
+
+  <div class="trace"><span class="node"></span><span class="label">Machine Learning</span></div>
+  <section class="section">
+    <div class="section-desc">Foundations, visual explainers, and tools for understanding and building models.</div>
+    <div class="grid cols-2" id="grid-ml"></div>
+  </section>
+
+  <div class="trace"><span class="node"></span><span class="label">Data &amp; Visualization</span></div>
+  <section class="section">
+    <div class="section-desc">Working with data in Python, and showing it clearly.</div>
+    <div class="grid cols-2" id="grid-data"></div>
+  </section>
+
+  <div class="trace"><span class="node"></span><span class="label">Computing &amp; Math</span></div>
+  <section class="section">
+    <div class="section-desc">Parallel and GPU programming, C++, and the linear algebra underneath.</div>
+    <div class="grid cols-2" id="grid-hpc"></div>
+  </section>
+
+  <div class="trace"><span class="node"></span><span class="label">Tech Leadership &amp; Career</span></div>
+  <section class="section">
+    <div class="section-desc">On leading technical teams, growing into senior/staff/director roles, and navigating a career in deep-tech engineering.</div>
+    <div class="grid cols-2" id="grid-lead"></div>
+  </section>
+
+  <div class="trace"><span class="node"></span><span class="label">Published Work</span></div>
+  <section class="section">
+    <div class="section-desc">Peer-reviewed papers I've co-authored on power delivery, machine learning frameworks, and monolithic 3D IC design.</div>
+    <ul class="pub-list" id="pub-list"></ul>
+  </section>
+
+  <footer>
+    <span>Updated manually — last touched <span id="last-updated"></span></span>
+    <a href="mailto:kartik.acharya@gmail.com">kartik.acharya@gmail.com</a>
+  </footer>
+
+</div>
+
+<script>
+  // ============================================================
+  // EDIT BELOW: add, change or delete items in these lists.
+  // Each item: { kind: "Article" | "Paper" | "Video" | "Talk" | ...,
+  //              title, url, desc, meta (source/date) }
+  // A section with no items is hidden automatically.
+  // ============================================================
+
+  const ITEMS_PI = [
+    { kind: "Project", title: "OpenROAD", url: "https://theopenroadproject.org/", desc: "Open-source tool chain for autonomous RTL-to-GDSII layout, with a 24-hour, no-human-in-the-loop goal.", meta: "UC San Diego and partners" },
+    { kind: "Tutorial", title: "OpenROAD tutorial at DAC 2020", url: "https://github.com/The-OpenROAD-Project/DAC-2020-Tutorial", desc: "Hands-on material for the OpenROAD flow.", meta: "GitHub · 2020" },
+    { kind: "Paper", title: "McPAT: An Integrated Power, Area, and Timing Modeling Framework for Multicore and Manycore Architectures", url: "https://ieeexplore.ieee.org/document/5375438", desc: "Early-stage modeling of power, area, and timing together.", meta: "IEEE/ACM MICRO · 2009" },
+    { kind: "Article", title: "Optimizing Spectre APS Performance", url: "https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-optimizing-spectre-aps-performance", desc: "Options that trade accuracy against speed in analog and mixed-signal simulation.", meta: "Cadence · Spectre Tech Tips" },
+    { kind: "Article", title: "Spectre APS Save Overview, Part 1", url: "https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-aps-save-overview---part-1", desc: "Choosing which signals to save from a Spectre APS run.", meta: "Cadence · Spectre Tech Tips" },
+    { kind: "Article", title: "A Review Paper on CMOS, SOI and FinFET Technology", url: "https://www.design-reuse.com/articles/41330/cmos-soi-finfet-technology-review-paper.html", desc: "Transistor scaling from bulk CMOS to FinFET, and the effects each step had to solve.", meta: "Design & Reuse · 2017" },
+    { kind: "Article", title: "Delay Characterization for Sequential Cell", url: "https://www.design-reuse.com/articles/37652/delay-characterization-for-sequential-cell.html", desc: "Timing characterization of sequential standard cells.", meta: "Design & Reuse" },
+  ];
+
+  const ITEMS_ML = [
+    { kind: "Book", title: "The Elements of Statistical Learning", url: "https://web.stanford.edu/~hastie/ElemStatLearn/", desc: "The standard reference on data mining, inference, and prediction.", meta: "Hastie, Tibshirani & Friedman · 2nd ed." },
+    { kind: "Article", title: "Understanding LSTM Networks", url: "https://colah.github.io/posts/2015-08-Understanding-LSTMs/", desc: "A step-by-step illustrated walk through the LSTM cell.", meta: "Christopher Olah · August 2015" },
+    { kind: "Interactive", title: "A Visual Introduction to Machine Learning", url: "http://www.r2d3.us/visual-intro-to-machine-learning-part-1/", desc: "Decision trees explained through scroll-driven graphics.", meta: "R2D3" },
+    { kind: "Interactive", title: "A Neural Network Playground", url: "https://playground.tensorflow.org/", desc: "Train a small neural network in the browser and watch it learn.", meta: "TensorFlow" },
+    { kind: "Course", title: "Machine Learning Crash Course", url: "https://developers.google.com/machine-learning/crash-course/ml-intro", desc: "A self-study introduction to machine learning.", meta: "Google" },
+    { kind: "Tool", title: "Deep Graph Library", url: "https://www.dgl.ai/", desc: "A Python library for building graph neural networks.", meta: "dgl.ai" },
+    { kind: "Tool", title: "Netron", url: "https://lutzroeder.github.io/netron/", desc: "A viewer for neural network model files.", meta: "Lutz Roeder" },
+    { kind: "Interactive", title: "Visualizing DBSCAN Clustering", url: "https://www.naftaliharris.com/blog/visualizing-dbscan-clustering/", desc: "See how the density-based clustering algorithm grows its clusters.", meta: "Naftali Harris" },
+  ];
+
+  const ITEMS_DATA = [
+    { kind: "Book", title: "Python Data Science Handbook", url: "https://jakevdp.github.io/PythonDataScienceHandbook/", desc: "NumPy, Pandas, Matplotlib, and scikit-learn, readable online.", meta: "Jake VanderPlas" },
+    { kind: "Article", title: "Thinking with Joins", url: "https://bost.ocks.org/mike/join/", desc: "The idea at the heart of D3: binding data to elements.", meta: "Mike Bostock" },
+    { kind: "Tool", title: "ColorBrewer", url: "https://colorbrewer2.org/", desc: "Color schemes for maps and charts, including colorblind-safe ones.", meta: "colorbrewer2.org" },
+    { kind: "Docs", title: "Choosing the Right Estimator", url: "https://scikit-learn.org/stable/machine_learning_map.html", desc: "A flowchart for picking a scikit-learn model.", meta: "scikit-learn" },
+  ];
+
+  const ITEMS_HPC = [
+    { kind: "Tutorial", title: "MPI Tutorial", url: "https://mpitutorial.com/tutorials/", desc: "Message passing for parallel programs, from the basics up.", meta: "mpitutorial.com" },
+    { kind: "Docs", title: "CUDA C++ Programming Guide", url: "https://docs.nvidia.com/cuda/cuda-c-programming-guide/", desc: "The reference for GPU programming with CUDA.", meta: "NVIDIA" },
+    { kind: "Course", title: "Gilbert Strang at MIT OpenCourseWare", url: "https://ocw.mit.edu/faculty/gilbert-strang/", desc: "Linear algebra and applied mathematics courses, free online.", meta: "MIT OCW" },
+    { kind: "Docs", title: "C++ Reference", url: "https://en.cppreference.com/w/", desc: "The working reference for the C++ language and standard library.", meta: "cppreference.com" },
+  ];
+
+  const ITEMS_AI = [
+    { kind: "Video", title: "Essential Skills for Becoming an AI Engineer: RAG, AI Agents, & More", url: "https://www.youtube.com/watch?v=XN3xNJvWXsc", desc: "The skills behind AI engineering work, including retrieval and agents.", meta: "IBM Technology · YouTube · 11 min" },
+    { kind: "Video", title: "4 AI Agents To Automate 99% Of Your Life", url: "https://www.youtube.com/watch?v=TL8V41Ea6oM", desc: "Four AI agents for automating everyday tasks.", meta: "Sandeep Swadia · YouTube · 21 min" },
+  ];
+
+  // This section stays hidden until you add an item.
+  const ITEMS_LEAD = [
+  ];
+
+  const PUBLICATIONS = [
+    { authors: "Prabudhya Roy Chowdhury, Aakrati Jain, Dureseti Chidambarrao, Kartik Acharya, Atsushi Ogino", title: "Fast and Accurate Machine Learning Prediction of Back-End-of-Line Thermal Resistances in Backside Power Delivery and Chiplet Architectures", venue: "IEEE ECTC, 2025" },
+    { authors: "Nagu Dhanwada, Kartik Acharya, et al.", title: "On the Energy Efficiency of Machine Learning Frameworks", venue: "ACM/IEEE DAC, 2021" },
+    { authors: "Kyungwook Chang, Kartik Acharya, et al.", title: "Impact and Design Guideline of Monolithic 3-D IC at the 7-nm Technology Node", venue: "IEEE TVLSI, 2017" },
+    { authors: "Kartik Acharya, et al.", title: "Monolithic 3D IC Design: Power, Performance, and Area Impact at 7nm", venue: "IEEE ISQED, 2016" },
+    { authors: "Kyungwook Chang, Kartik Acharya, et al.", title: "Power Benefit Study of Monolithic 3D IC at the 7nm Technology Node", venue: "IEEE ISLPD, 2015" },
+  ];
+
+  function renderCards(containerId, items) {
+    const el = document.getElementById(containerId);
+    if (!items.length) {
+      const section = el.closest(".section");
+      section.previousElementSibling.remove();
+      section.remove();
+      return;
+    }
+    el.innerHTML = items.map(it => {
+      const isPlaceholder = it.url === "#";
+      return `
+        <div class="card ${isPlaceholder ? 'placeholder' : ''}">
+          <div class="card-top">
+            <div class="card-kind">${it.kind}</div>
+          </div>
+          <h3>${isPlaceholder ? it.title : `<a href="${it.url}" target="_blank" rel="noopener">${it.title}</a>`}</h3>
+          ${it.desc ? `<p class="desc">${it.desc}</p>` : ""}
+          ${it.meta ? `<div class="meta">${it.meta}</div>` : ""}
+        </div>`;
+    }).join("");
+  }
+
+  renderCards("grid-pi", ITEMS_PI);
+  renderCards("grid-ml", ITEMS_ML);
+  renderCards("grid-data", ITEMS_DATA);
+  renderCards("grid-hpc", ITEMS_HPC);
+  renderCards("grid-ai", ITEMS_AI);
+  renderCards("grid-lead", ITEMS_LEAD);
+
+  document.getElementById("pub-list").innerHTML = PUBLICATIONS.map(p => `
+    <li>
+      <div class="venue">${p.venue}</div>
+      ${p.authors} — “${p.title}”
+    </li>
+  `).join("");
+
+  document.getElementById("last-updated").textContent = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+</script>
+
+</body>
+</html>
